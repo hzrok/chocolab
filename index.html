@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChocoLab — кондитерська</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbf5ee;color:#3a2318;line-height:1.55}
+header{background:#3a2318;color:#fbf5ee;text-align:center;padding:64px 20px 56px}
+h1{font:700 3rem/1.1 Georgia,serif}
+h1 span{color:#e2a85b}
+header p{margin-top:12px;font-size:1.1rem}
+main{max-width:860px;margin:0 auto;padding:40px 20px}
+h2{font:700 1.7rem Georgia,serif;text-align:center;margin-bottom:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+article{background:#fff;border-radius:16px;padding:24px;border-top:6px solid #e2a85b;box-shadow:0 4px 18px #3a231814}
+h3{font:700 1.2rem Georgia,serif;margin-bottom:8px}
+.order{text-align:center;margin-top:44px}
+.btn{display:inline-block;margin-top:8px;background:#8a4a24;color:#fff;text-decoration:none;padding:14px 32px;border-radius:40px;font-weight:600}
+[hidden]{display:none!important}
+footer{text-align:center;padding:24px;font-size:.9rem;opacity:.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>Choco<span>Lab</span></h1>
+  <p>Горішки, цукерки та шоколадні плитки</p>
+</header>
+<main>
+  <h2>Наші солодощі</h2>
+  <div class="grid">
+    <article><h3>Горішки зі згущеним молоком</h3><p>Класичні горішки з начинкою з вареного згущеного молока.</p></article>
+    <article><h3>Горішки в глазурі</h3><p>Цукерки у формі горішка з молочної кондитерської глазурі: з вареним згущеним молоком або журавлиною, прикрашені волоським горіхом.</p></article>
+    <article><h3>Дубайська плитка</h3><p>Плитка 70 г з начинкою з кеш’ю.</p></article>
+  </div>
+  <section class="order">
+    <h2>Замовлення</h2>
+    <p id="soon">Незабаром тут з’явиться кнопка замовлення в Telegram.</p>
+    <a class="btn" id="order" hidden target="_blank" rel="noopener">Замовити в Telegram</a>
+  </section>
+</main>
+<footer>© ChocoLab</footer>
+<script>
+var TELEGRAM = "https://t.me/your_username";
+if (TELEGRAM.indexOf("your_username") === -1) {
+  var b = document.getElementById("order");
+  b.href = TELEGRAM; b.hidden = false;
+  document.getElementById("soon").hidden = true;
+}
+</script>
+</body>
+</html>
