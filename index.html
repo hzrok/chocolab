@@ -43,6 +43,7 @@ h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0
 .card{background:var(--surface);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .media{aspect-ratio:1/1;display:grid;place-items:center;padding:10%;background:radial-gradient(circle at 50% 45%,#6b4630 0%,#3a2519 60%,#2a1a12 100%)}
 .media img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.nophoto{color:var(--muted)}
 .media.photo{padding:0;background:var(--surface)}
 .media.photo img{object-fit:cover;filter:none}
 .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -111,10 +112,11 @@ document.getElementById("heroimg").src = IMG["orishky_cut.webp"];
 var TELEGRAM = "https://t.me/hzr0k";
 
 var products = [
-  {img:"hero.jpg", photo:true, name:"Шоколадні горішки", text:"Цукерки у формі волоського горіха. Всередині справжня половинка горіха. Шоколад темний, молочний або білий.", tags:["Волоський горіх","3 види шоколаду"], price:"50 грн за штуку"},
+  {img:"hero.jpg", photo:true, name:"Шоколадні горішки", text:"Цукерки у формі волоського горіха. Всередині справжня половинка горіха. Шоколад темний, молочний або білий.", tags:["Волоський горіх","3 види шоколаду"], price:"50 грн за штуку", extra:10},
   {img:"karamel.jpg", photo:true, name:"Цукерки з карамеллю", text:"Шоколадна оболонка, м'яка карамель усередині і шматочки горіха.", tags:["Карамель","Горіх"]},
   {img:"yahoda.jpg", photo:true, name:"Цукерки з ягодою і горіхом", text:"Темний шоколад, волоський горіх і кисла ягода в середині.", tags:["Ягода","Волоський горіх"]},
-  {img:"batonchyky_cut.webp", name:"Батончики з горіхами", text:"Тонкі шоколадні батончики з мигдалем, фундуком і кокосовою стружкою.", tags:["Мигдаль","Фундук","Кокос"]},
+  {img:"batonchyky_cut.webp", name:"Батончики з горіхами", text:"Тонкі шоколадні батончики з мигдалем, фундуком і кокосовою стружкою.", tags:["Мигдаль","Фундук","Кокос"], price:"30 грн за штуку", extra:5},
+  {name:"Фініки", text:"", tags:[], price:"70 грн", extra:10},
   {img:"gift_cut.webp", name:"Жартівливі подарунки", text:"Шоколадні фігурки для дорослих, щоб здивувати на день народження чи дівич-вечір. Темний, молочний і білий шоколад.", tags:["18+","Подарунок"], age:true}
 ];
 
@@ -124,9 +126,9 @@ products.forEach(function(p){
   el.className = "card";
   var tags = p.tags.map(function(t){ return '<span class="tag'+(t==="18+"?' age':'')+'">'+t+'</span>'; }).join("");
   el.innerHTML =
-    '<div class="media'+(p.photo?' photo':'')+'"><img src="'+IMG[p.img]+'" alt="'+p.name+'" loading="lazy"></div>' +
+    '<div class="media'+(p.photo?' photo':'')+'">'+(p.img?'<img src="'+IMG[p.img]+'" alt="'+p.name+'" loading="lazy">':'<span class="nophoto">Фото скоро</span>')+'</div>' +
     '<div class="body"><h3>'+p.name+'</h3><div class="tags">'+tags+'</div><p>'+p.text+'</p>' +
-    '<div class="price"><span>Ціна: '+(p.price||"уточнюйте")+'</span><a class="btn tg" href="#">Замовити</a></div></div>';
+    '<div class="price"><span>Ціна: '+(p.price||"уточнюйте")+(p.extra?'<br>Будь-яка зміна: +'+p.extra+' грн':'')+'</span><a class="btn tg" href="#">Замовити</a></div></div>';
   grid.appendChild(el);
 });
 
