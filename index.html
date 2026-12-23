@@ -111,7 +111,7 @@ document.getElementById("heroimg").src = IMG["orishky_cut.webp"];
 var TELEGRAM = "https://t.me/hzr0k";
 
 var products = [
-  {img:"hero.jpg", photo:true, name:"Шоколадні горішки", text:"Цукерки у формі волоського горіха. Всередині справжня половинка горіха. Шоколад темний, молочний або білий.", tags:["Волоський горіх","3 види шоколаду"]},
+  {img:"hero.jpg", photo:true, name:"Шоколадні горішки", text:"Цукерки у формі волоського горіха. Всередині справжня половинка горіха. Шоколад темний, молочний або білий.", tags:["Волоський горіх","3 види шоколаду"], price:"50 грн за штуку"},
   {img:"karamel.jpg", photo:true, name:"Цукерки з карамеллю", text:"Шоколадна оболонка, м'яка карамель усередині і шматочки горіха.", tags:["Карамель","Горіх"]},
   {img:"yahoda.jpg", photo:true, name:"Цукерки з ягодою і горіхом", text:"Темний шоколад, волоський горіх і кисла ягода в середині.", tags:["Ягода","Волоський горіх"]},
   {img:"batonchyky_cut.webp", name:"Батончики з горіхами", text:"Тонкі шоколадні батончики з мигдалем, фундуком і кокосовою стружкою.", tags:["Мигдаль","Фундук","Кокос"]},
@@ -126,7 +126,7 @@ products.forEach(function(p){
   el.innerHTML =
     '<div class="media'+(p.photo?' photo':'')+'"><img src="'+IMG[p.img]+'" alt="'+p.name+'" loading="lazy"></div>' +
     '<div class="body"><h3>'+p.name+'</h3><div class="tags">'+tags+'</div><p>'+p.text+'</p>' +
-    '<div class="price"><span>Ціна: уточнюйте</span><a class="btn tg" href="#">Замовити</a></div></div>';
+    '<div class="price"><span>Ціна: '+(p.price||"уточнюйте")+'</span><a class="btn tg" href="#">Замовити</a></div></div>';
   grid.appendChild(el);
 });
 
