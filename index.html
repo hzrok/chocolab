@@ -107,7 +107,7 @@ button{font:inherit;color:inherit}
 .flow{position:relative;margin-top:26px}
 .flow .track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px calc(50% - var(--tw)/2) 34px;--tw:min(70vw,330px);perspective:1100px;overscroll-behavior-x:contain}
 .flow .track::-webkit-scrollbar{display:none}
-.tile{flex:0 0 var(--tw);scroll-snap-align:center;padding:0 8px;cursor:pointer;transform-style:preserve-3d;will-change:transform;outline:none}
+.tile{flex:0 0 var(--tw);scroll-snap-align:center;padding:0 8px;cursor:pointer;outline:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .tile .face{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#2e1b12,#160c08 70%);
   box-shadow:0 0 0 1px rgba(214,162,90,.22),0 40px 70px -30px rgba(0,0,0,.95);transition:box-shadow .5s}
 .tile.on .face{box-shadow:0 0 0 1px rgba(243,211,154,.6),0 40px 80px -28px rgba(0,0,0,.95),0 0 70px -20px rgba(214,162,90,.55)}
@@ -135,13 +135,14 @@ button{font:inherit;color:inherit}
 
 /* promises */
 .promise{border-block:1px solid var(--line);margin-top:40px;overflow:hidden}
-.promise .run{display:flex;gap:46px;padding:18px 0;white-space:nowrap;width:max-content;animation:run 34s linear infinite}
-.promise span{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted);display:inline-flex;align-items:center;gap:46px}
-.promise span::after{content:"✦";font-style:normal;color:var(--gold);font-size:.8rem}
-@keyframes run{to{transform:translateX(-50%)}}
+.promise .run{display:flex;width:max-content;animation:run 40s linear infinite;will-change:transform}
+.promise .grp{display:flex;flex:none;align-items:center;padding:18px 0}
+.promise .it{flex:none;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.3;color:var(--muted);padding:0 .15em}
+.promise .st{flex:none;color:var(--gold);font-size:.8rem;line-height:1;margin:0 30px}
+@keyframes run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ===== catalog list ===== */
-section.cat{padding:90px 0 40px}
+section.cat{padding:56px 0 40px}
 .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
 .sechead h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:12px 0 0}
 .sechead h2 em{font-style:italic;font-weight:400}
@@ -371,14 +372,15 @@ var intro = document.getElementById("intro");
 
 /* ---------- promise ticker ---------- */
 var promises = ["Ручна робота","Невеликі партії","Лише під замовлення","Темний · молочний · білий","Добірні горіхи","Авторські начинки"];
-document.getElementById("run").innerHTML = promises.concat(promises).map(function(t){ return "<span>"+t+"</span>"; }).join("");
+var grp = '<div class="grp">'+promises.map(function(t){ return '<span class="it">'+t+'</span><span class="st">✦</span>'; }).join("")+'</div>';
+document.getElementById("run").innerHTML = grp + grp;
 
 /* ---------- coverflow ---------- */
 var track = document.getElementById("flowTrack"), pips = document.getElementById("fPips");
 track.innerHTML = products.map(function(p,i){
   var names = namesOf(p);
   return '<div class="tile" role="button" tabindex="0" data-i="'+i+'" aria-label="'+p.name+'">'+
-    '<div class="face"><div class="pic"><img src="'+IMG[p.img]+'" alt=""'+(i>1?' loading="lazy"':'')+' decoding="async"></div>'+
+    '<div class="face"><div class="pic"><img src="'+IMG[p.img]+'" alt=""'+' decoding="async"></div>'+
     '<div class="info"><h3>'+p.name+'</h3><div class="meta"><span class="price">'+p.price+'</span>'+(p.variants?'<span class="count">'+names.length+' варіантів</span>':'')+'</div>'+
     '<p class="vs">'+names.join(" · ")+'</p></div></div></div>';
 }).join("");
@@ -389,7 +391,7 @@ function flowFrame(){
   tiles.forEach(function(t,i){
     var r = t.getBoundingClientRect(), d = (r.left + r.width/2 - mid)/r.width, a = Math.min(Math.abs(d), 1.6);
     if (!reduce) {
-      t.style.transform = "rotateY("+(Math.max(-1.4,Math.min(1.4,d))*-26)+"deg) scale("+(1 - Math.min(a,1)*.14)+") translateZ("+(-a*40)+"px)";
+      t.style.transform = a < .02 ? "none" : "rotateY("+(Math.max(-1.4,Math.min(1.4,d))*-18)+"deg) scale("+(1 - Math.min(a,1)*.12)+")";
       t.style.opacity = 1 - Math.min(a,1.2)*.45;
     }
     if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
